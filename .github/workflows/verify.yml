@@ -1,0 +1,22 @@
+name: verify
+
+# A green check means: the Lean kernel accepts every proof, every registered
+# claim depends on the standard axioms only, and the registry matches the
+# `-- claim:` anchors in the sources.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      # Installs elan, fetches the prebuilt Mathlib cache, runs `lake build`.
+      - uses: leanprover/lean-action@v1
+      - name: Axiom audit and claim sync
+        run: python3 scripts/audit.py --no-build

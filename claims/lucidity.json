@@ -1,0 +1,929 @@
+{
+  "book": "Lucidosophy (luciditao), Appendix B",
+  "namespace": "LucidoMath",
+  "status_legend": {
+    "proved": "The Lean theorem builds; standard axioms only (propext, Classical.choice, Quot.sound); no sorry.",
+    "resolved": "A Lean counterexample once disproved the statement as printed; the book has since been corrected. The counterexample is kept as a regression guard."
+  },
+  "note": "Only mathematical statements of the Appendix B models are proved. The postulates, definitions D1-D21 and theorems T1-T8 of the main text are philosophy and are not formalized.",
+  "claims": [
+    {
+      "id": "lucidity:model.boundary-bound",
+      "lean_theorem": "LucidoMath.Lucidity.Model.lucidity_mem_Ioo",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Boundary bound (T1, model form): 0<lambda<1 and 0<xi<1 imply 0 < M=lambda*xi < 1.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "T1/B.1.4"
+    },
+    {
+      "id": "lucidity:model.collapse",
+      "lean_theorem": "LucidoMath.Lucidity.Model.lucidity_eq_zero",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Lucidity collapse: M=lambda*xi=0 iff lambda=0 or xi=0 (lucidity is lost if either aspect is lost).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.1.4"
+    },
+    {
+      "id": "lucidity:model.joint-cov",
+      "lean_theorem": "LucidoMath.Lucidity.Model.joint_sub_lucidity_eq_cov",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Joint reading of B.1.4: P(L and X) - lambda*xi = ad - bc = Cov(1_L,1_X); the product equals the joint probability exactly under independence.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.1.4"
+    },
+    {
+      "id": "lucidity:model.disenchantment",
+      "lean_theorem": "LucidoMath.Lucidity.Model.cond_lt_iff_joint_lt_lucidity",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "With lambda>0: P(X|L) < P(X) iff P(L and X) < lambda*xi (disenchantment as negative coupling).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.1.4"
+    },
+    {
+      "id": "lucidity:model.amgm-ceiling",
+      "lean_theorem": "LucidoMath.Lucidity.Model.lucidity_le_sq_avg",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "AM-GM ceiling (B.12, Corollary B.12.11): M=lambda*xi <= ((lambda+xi)/2)^2, with equality iff lambda=xi (balance maximizes lucidity).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.12"
+    },
+    {
+      "id": "lucidity:b13.quarter-ceiling",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.mul_lt_quarter",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Strict quarter ceiling: 0<=lambda, 0<=xi, lambda+xi<1 imply lambda*xi < 1/4.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.12"
+    },
+    {
+      "id": "lucidity:b13.le-min",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.mul_le_min",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Lucidity never exceeds its weaker aspect: on [0,1]^2, lambda*xi <= min(lambda, xi).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.12"
+    },
+    {
+      "id": "lucidity:b13.euclid-ceiling",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.mul_le_half_sq",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Euclidean ceiling: lambda*xi <= (lambda^2+xi^2)/2; the half-lucidity value at r=1 depends on choosing r=1 and the Euclidean norm.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.12"
+    },
+    {
+      "id": "lucidity:b13.reallocation",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.reallocation_hasDerivAt",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Reallocation: d/dt[(lambda-t)(xi+t)] at t=0 equals lambda-xi, positive exactly when xi is the weaker aspect.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.1.4/B.12"
+    },
+    {
+      "id": "lucidity:b13.product-unique",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.product_unique",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Uniqueness from linear reciprocity: if the marginal return of lambda is c*xi everywhere and f(0,xi)=0, then f(lambda,xi)=c*lambda*xi; c=1 is a normalization.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.12"
+    },
+    {
+      "id": "lucidity:b13.harmonic-separable",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.harmonic_mean_separable",
+      "kind": "counterexample",
+      "status": "resolved",
+      "informal": "B.12 (numbered B.13 until v29.0.7) ORIGINALLY argued that polar separability singles out the product because the harmonic mean does not separate. It does: 2(rc)(rs)/(rc+rs) = r*(2cs/(c+s)). RESOLVED in v28.40.0: the argument now rests on linear reciprocity alone. Retained as a regression guard.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.12"
+    },
+    {
+      "id": "lucidity:b1.finite-half",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.finite_ratio_le_half",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Finite-case ceiling (arithmetic core): if |F_a| divides |F| and F_a is proper, the counting ratio |F_a|/|F| <= 1/2. Divisibility (both are powers of two) is a hypothesis here, not proved from sigma-algebra structure.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.1.4"
+    },
+    {
+      "id": "lucidity:b4.mean-fitness",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.mean_fitness_le",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "One replicator step p -> p*f/<f> never lowers mean fitness: <f> <= <f^2>/<f> (weighted Cauchy-Schwarz).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.4"
+    },
+    {
+      "id": "lucidity:b14.ceiling-decreasing",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.face_ceiling_decreasing",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "The squared n-face ceiling (q/n)^n strictly decreases in n for n>=1 and 0<q<4 (q=r^2, book range r<sqrt 2).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.13"
+    },
+    {
+      "id": "lucidity:b15.equilibrium",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.master_equilibrium",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Master equation dM/dt = alpha M (1-M/K) s - gamma M: a nonzero rest point satisfies M* = K(1 - gamma/(alpha s)), and M* < K for gamma>0 (master_equilibrium_lt).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.14"
+    },
+    {
+      "id": "lucidity:b15.stability",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.master_deriv",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Linearization of the master equation is alpha s (1-2M/K) - gamma: rho=alpha s - gamma at 0 (master_deriv_zero) and -rho at M* (master_deriv_rest).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.14"
+    },
+    {
+      "id": "lucidity:b16.contraction",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.field_contraction",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Pairwise contraction: for F(z)=alpha z(1-z)s - gamma z and 0<=y<=x, F(x)-F(y) <= (alpha s - gamma)(x-y); beta > beta* is a sufficient condition for uniform contraction.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.15"
+    },
+    {
+      "id": "lucidity:b11.obscuration-equilibrium",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.dominant_unique_nash",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Symmetric two-action game: if obscuring strictly beats lucid play against either reply, the only pure Nash equilibrium is mutual obscuration.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.11"
+    },
+    {
+      "id": "lucidity:b18.trust-sufficient",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.trust_sufficient",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "T8 sufficient form: with nonnegative dissipation and positive xi, beta > max(gamma_i,gamma_j)/min(xi_i,xi_j) gives beta*xi_j>gamma_i and beta*xi_i>gamma_j.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "T8/B.17"
+    },
+    {
+      "id": "lucidity:b18.trust-common-gamma",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.trust_iff_common",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "T8 with a common nonnegative dissipation rate: cooperation iff beta > gamma/min(xi_i,xi_j).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "T8/B.17"
+    },
+    {
+      "id": "lucidity:b18.trust-not-necessary",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.trust_not_necessary_counterexample",
+      "kind": "counterexample",
+      "status": "resolved",
+      "informal": "T8 ORIGINALLY stated cooperation is stable ONLY WHEN beta > gamma_max/min xi. Lean counterexample: gamma=(1,0.1), xi=(0.1,1), beta=2 cooperates although gamma_max/min xi = 10. RESOLVED in v28.40.0: T8 stated as a sufficient condition (necessary and sufficient with a common dissipation rate). Retained as a regression guard.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "T8/B.17"
+    },
+    {
+      "id": "lucidity:b13.polar-max",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.polar_max_iff",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Polar representation lambda*xi = (r^2/2) sin 2theta (polar_form); at fixed r the value never exceeds r^2/2 (polar_max), and for r != 0, theta in (0,pi/2) the ceiling is attained exactly at theta = pi/4, i.e. lambda = xi.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.12"
+    },
+    {
+      "id": "lucidity:b13.pi-half-multiplier",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.pi_half_multiplier",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Corollary 3: (2/pi) * integral_0^{pi/2} (r^2/2) sin 2theta dtheta = r^2/pi, so the balanced value r^2/2 is pi/2 times the uniform orientation average. Companion segment_average: averaging lambda(S-lambda) uniformly along lambda+xi=S gives S^2/6, a multiplier of 3/2, so the multiplier depends on the averaging measure.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.12"
+    },
+    {
+      "id": "lucidity:b13.unconstrained-sup",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.sup_unit_square",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "On the whole domain (0,1)^2 that T1 allows, the supremum of lambda*xi is 1 (IsLUB), approached but never attained; the 1/2 of Corollary 2 belongs to the choices r=1 and the Euclidean norm.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.12"
+    },
+    {
+      "id": "lucidity:b14.quadratic-ceiling",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.nface_quadratic_ceiling",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Dual-face theorem, AM-GM step: under sum x_i^2 = r^2 (n faces), (prod x_i)^2 <= (r^2/n)^n, i.e. M_n <= r^n/n^(n/2). Strict decrease of the ceiling in n is lucidity:b14.ceiling-decreasing.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.13"
+    },
+    {
+      "id": "lucidity:b14.linear-ceiling",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.nface_linear_ceiling",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Linear constraint: under sum x_i = S with x_i >= 0, prod x_i <= (S/n)^n; for 0<S<2 this ceiling strictly falls with n by face_ceiling_decreasing (q=S), as the constraint-clarification note states.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.13"
+    },
+    {
+      "id": "lucidity:b14.cap-necessary",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.three_beats_two_iff",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "The cap x_i < 1 carries the argument: without it, the squared three-face ceiling (q/3)^3 exceeds the two-face (q/2)^2 exactly when q = r^2 > 27/4, i.e. r > 3*sqrt(3)/2 ~ 2.60.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.13"
+    },
+    {
+      "id": "lucidity:b14.box-sup",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.box_sup",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Box constraint: with only x_i in (0,1), sup prod x_i = 1 for every n (IsLUB), so n-face optimality does not extend to every symmetric constraint.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.13"
+    },
+    {
+      "id": "lucidity:b15.logistic-form",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.master_logistic_form",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "With K = s = sin 2theta the master field is rho*M - alpha*M^2 = rho*M(1 - M/M*), rho = alpha*s - gamma, M* = rho/alpha = K(1 - gamma/(alpha*s)). Companion rest_pos_iff: M* > 0 iff alpha*s > gamma.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.14"
+    },
+    {
+      "id": "lucidity:b15.ceiling-invariant",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.master_neg_above_ceiling",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "With K = s > 0, alpha >= 0, gamma > 0 the field is strictly negative on [K, infinity) (f(K) = -gamma*K, master_at_ceiling), so M never rises through the static ceiling of B.12.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.14"
+    },
+    {
+      "id": "lucidity:b15.sigmoid",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.sigmoid_solves",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "The sigmoid M(t) = M*/(1 + (M*/M0 - 1)e^{-rho t}) satisfies M' = rho*M(1 - M/M*) for rho, M*, M0 > 0 and t >= 0; M(0) = M0 (sigmoid_initial); growth is fastest at M = M*/2 (logistic_max_half).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.14"
+    },
+    {
+      "id": "lucidity:b15.critical-decay",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.critical_decay",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "At the critical angle alpha*sin 2theta = gamma the field is -alpha*M^2, solved by the algebraic decay M0/(1 + alpha*M0*t) (t >= 0).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.14"
+    },
+    {
+      "id": "lucidity:b15.numerics",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.b15_numerics",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "alpha=1, gamma=1/2: theta=pi/12 is exactly critical (sin 2theta = 1/2) and doubles effective dissipation; theta=pi/6 raises it by 2/sqrt3 in (1.15,1.16); stable points M* in (0.366,0.367) at pi/6 and (0.207,0.208) at pi/8.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.14"
+    },
+    {
+      "id": "lucidity:b16.uniform-high",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.rest_gt_half_iff",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Fixed-point table: with K = sin 2theta > 0 and alpha > 0, M*_0 > 1/2 iff alpha*sin 2theta > gamma + alpha/2 (uniform high vs. uniform low).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.15"
+    },
+    {
+      "id": "lucidity:b16.contraction-ceiling",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.master_contraction",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Pairwise contraction for the current field with ceiling K(theta): for 0<=y<=x, K>0, alpha*s>=0, f(x)-f(y) <= beta*(x-y), beta* = alpha*s - gamma; and beta* = max_{M>=0} f'(M) (masterRate_le, masterRate_zero). Generalizes lucidity:b16.contraction (K=1).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.15"
+    },
+    {
+      "id": "lucidity:b16.gap-decay",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.gap_decay",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Synchronization for beta > beta*: two homogeneous agents under mean-field coupling with 0 <= M_j <= M_i kept on t >= 0 (ordering taken as a hypothesis) satisfy M_i(t)-M_j(t) <= (M_i(0)-M_j(0)) e^{-(beta-beta*)t} (Gronwall via an antitone weighted gap).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.15"
+    },
+    {
+      "id": "lucidity:b16.variance-identity",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.variance_identity",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Exact variance identity of the Synchronization Theorem: for homogeneous agents in the mean-field model, d sigma^2/dt = 2[f'(Mbar) - beta] sigma^2 - (2 alpha s/K) m_3, proved as a HasDerivAt statement along trajectories. Companion mean_field_exact: (1/n) sum_j beta(M_j - M_i) = beta(Mbar - M_i).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.15"
+    },
+    {
+      "id": "lucidity:b16.practitioner",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.practitioner_shift",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Practitioner Theorem (linearized): -beta* Delta + (k beta/n)(Mc - M0* - Delta) = 0 iff Delta = k beta(Mc - M0*)/(n beta* + k beta); the shift rises strictly with k (practitioner_monotone) and at k = n equals beta/(beta*+beta)(Mc - M0*) (practitioner_full).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.15"
+    },
+    {
+      "id": "lucidity:b16.eigenmodes",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.linOp_deviation",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Linearized mean-field system d eps_i/dt = (f' - beta) eps_i + (beta/n) sum eps_j: zero-sum deviations are eigenvectors with nu_2 = f' - beta; the uniform mode has nu_1 = f', independent of coupling (linOp_uniform).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.15"
+    },
+    {
+      "id": "lucidity:b16.laplacian-psd",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.lap_psd",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Graph Laplacian L = D - W with symmetric nonnegative weights: -sum_j L_ij M_j = sum_j w_ij (M_j - M_i) (lap_eq_diffusive), x^T L x = 1/2 sum w_ij (x_i - x_j)^2 (lap_quadratic_form), so L is positive semidefinite; the constant vector is in the kernel (lap_const); on the complete graph every zero-sum vector has eigenvalue n (complete_graph_eig).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.15"
+    },
+    {
+      "id": "lucidity:b16.spectral-modes",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.mode_decay",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Spectral Gap Theorem, mode form (also the rate behind CS-Lone's 1/(mu_2 + beta*)): if Lv = mu v then eps(t) = e^{-(beta*+mu)t} v solves eps' = -(beta* I + L) eps, so each Laplacian mode decays at rate beta* + mu.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.15"
+    },
+    {
+      "id": "lucidity:b16.psi-conditions",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.psi_superadditive",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Collective functional Psi = clip(Mbar + eta S_W): S_W > 0, eta > 0, Mbar + eta S_W < 1 give Psi > Mbar; S_W < 0, eta > 0, Mbar + eta S_W > 0 give Psi < Mbar (psi_subadditive); S_W is invariant under scaling all weights by c > 0 (SW_scale); zero coupling returns the mean (psi_zero_coupling).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.16"
+    },
+    {
+      "id": "lucidity:b6.coarsening",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.entropy_coarsening",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Coarsening never raises entropy: the image of a finite distribution under a map merging signals has Shannon entropy <= the original's; merging two signals of positive probability lowers it strictly (merge_strict).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.6"
+    },
+    {
+      "id": "lucidity:b6.filter-negative",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.filter_raises_entropy",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Filtering is not coarsening: restricting (0.9, 0.05, 0.05) to its last two signals gives (1/2, 1/2) with strictly larger entropy, so O_t = 1 - H(P_t)/H(P_X) < 0, as the section states.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.6"
+    },
+    {
+      "id": "lucidity:b7.ep4",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.ep4_weight_pos",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "EP4 formalization: for strictly increasing f with f(0) >= 0, ||E(m)|| > 0 implies W(m) = f(||E(m)||) > 0.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.7"
+    },
+    {
+      "id": "lucidity:b7.human-bat",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.human_bat_cosine",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Human (0.9,0,0.6) and bat (0.2,0.9,0.4): cosine in (0.38, 0.39) (about 67 degrees), norms in (1.08, 1.09) and (1.004, 1.005). Note: the bat norm sqrt(1.01) = 1.00499 rounds to 1.00, not the 1.01 printed in the book.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.7"
+    },
+    {
+      "id": "lucidity:b8.finite-positive",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.relative_contribution_pos",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Finite beings: with v > 0 integrable on [0,T], T > 0, every moment's relative contribution r(t,T) = v(t)/V(T) is positive.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.8"
+    },
+    {
+      "id": "lucidity:b8.divergent",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.relative_contribution_tendsto_zero",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Divergent total: if v(t) >= c > 0 for all sufficiently large t (v locally integrable), V(T) -> infinity and r(t,T) = v(t)/V(T) -> 0 for every fixed t.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex",
+      "label": "B.8"
+    },
+    {
+      "id": "lucidity:b1.nondegenerate",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.nondegenerate_iff",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "Assumption B.1.17, first equivalence: (exists C in F with P(B symdiff C) > 0 for every B in F_a) iff (exists C in F with d_a(C) > 0), via attainment of the infimum (B.1.18 (i)). The second equivalence (with L^2(F_a) != L^2(F)) is not formalized.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:764",
+      "label": "B.1.17"
+    },
+    {
+      "id": "lucidity:b1.detection-gap-bayes",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.gap_eq_integral_min",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.18 remark (i): for a sub-sigma-algebra H <= F, a probability P and C in F, with p = P(C | H) = E[1_C | H], the detection gap d_H(C) = inf_{B in H} P(B symdiff C) equals E[min(p, 1-p)], and the infimum is attained at B* = {p > 1/2} (gap_isLeast gives IsLeast).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:770",
+      "label": "B.1.18"
+    },
+    {
+      "id": "lucidity:b1.detection-gap-zero",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.gap_eq_zero_iff",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.18 remark (ii): d_H(C) = 0 iff C agrees almost surely with an event of H (exists B in H with P(B symdiff C) = 0), iff p in {0,1} almost surely.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:770",
+      "label": "B.1.18"
+    },
+    {
+      "id": "lucidity:b1.detection-gap-mono",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.gap_anti",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.18 remark (iii): H <= H' implies d_{H'}(C) <= d_H(C) (the infimum runs over a larger family).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:770",
+      "label": "B.1.18"
+    },
+    {
+      "id": "lucidity:b1.self-audit.passes",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.selfAudit_passes",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.20 (i): for a decision B in F_a, the error event M = B symdiff C is in F_a iff C is, and d_a(M) = d_a(C) (so d_a(M) = 0 iff d_a(C) = 0, the modulo-P form). Proved by the bijection B' -> B' symdiff B of F_a.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:795",
+      "label": "B.1.20"
+    },
+    {
+      "id": "lucidity:b1.self-audit.audit",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.selfAudit_audit",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.20 (ii): for every decision B in F_a and every F_a-measurable self-audit pi: Omega -> [0,1], E[pi 1_{M^c}] + E[(1-pi) 1_M] >= d_a(M) = d_a(C), M = B symdiff C.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:795",
+      "label": "B.1.20"
+    },
+    {
+      "id": "lucidity:b1.self-audit.best",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.selfAudit_best",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.20 (iii): if a decides by B = {p_a > 1/2}, then P(M) = d_a(C), every flagged set D in F_a has P(D symdiff M) >= P(M) (the best audit flags nothing), q = P(M | F_a) <= 1/2 almost surely, and P(M) > 0 when d_a(C) > 0.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:795",
+      "label": "B.1.20"
+    },
+    {
+      "id": "lucidity:b1.self-audit.downstream",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.selfAudit_downstream",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.20 (iv): with B = {p_a > 1/2} and F_b contained in F_a modulo P (every F_b event agrees up to a null set with an F_a event), every D in F_b has P(D symdiff M) >= P(M) and P(M | F_b) <= 1/2 almost surely; contrapositively, P{P(M | F_b) > 1/2} > 0 forces F_b not contained in F_a modulo P. Proved without the null-set completion of the book's argument.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:795",
+      "label": "B.1.20"
+    },
+    {
+      "id": "lucidity:b1.complementary.nested",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.complementary_nested",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.21 (i): if F_b is contained in F_a modulo P, then F_a v F_b is contained in F_a modulo P (and contains F_a), and d_{F_a v F_b}(C) = d_a(C) for every C.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:823",
+      "label": "B.1.21"
+    },
+    {
+      "id": "lucidity:b1.complementary.join",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.complementary_join",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.21 (ii): for B_a in F_a \\ F_b and B_b in F_b \\ F_a, the event B_a symdiff B_b lies in F_a v F_b and in neither F_a nor F_b (so F_a union F_b is not a sigma-algebra).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:823",
+      "label": "B.1.21"
+    },
+    {
+      "id": "lucidity:b1.complementary.signature-bound",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.complementary_signature",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.21 (iii), Jaccard arithmetic: for a finite weight mu_G on a countable test family and signatures G_a, G_b with mu_G(G_a union G_b) > 0 and An = mu_G(G_a inter G_b)/mu_G(G_a union G_b): mu_G(G_b \\ G_a) <= (1 - An) mu_G(G_a union G_b), with equality iff mu_G(G_a \\ G_b) = 0; and with every point of positive weight, An = 1 forces G_a = G_b.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:823",
+      "label": "B.1.21"
+    },
+    {
+      "id": "lucidity:b1.complementary.complete",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.complementary_complete",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.21 (iii), second half: if F_a and F_b each agree modulo P with the sigma-algebra generated by their signature (completeness) and the signatures are equal, then F_a = F_b modulo P (both inclusions). With complementary_signature this gives: full-support weight, An = 1 and completeness imply F_a = F_b modulo P.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:823",
+      "label": "B.1.21"
+    },
+    {
+      "id": "lucidity:b1.complementary.joint-unbounded",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.complementary_joint_unbounded",
+      "kind": "counterexample",
+      "status": "proved",
+      "informal": "B.1.21 (iv): for every eps > 0 there are agents a, b on Omega = {0,1,2,3} x {0..N-1} (uniform P, N = n+2), F_a = sigma(S u {B_a}), F_b = sigma(S u {B_b}), a test family of N cylinders plus B_a, B_b (none empty or Omega, equal weights), with An(a,b) = N/(N+2) > 1 - eps for the accessible signatures {K : d(K) = 0}, and an event C with d_a(C) = d_b(C) = 1/2 and d_{F_a v F_b}(C) = 0. The book's construction, checked in Lean (d = 1/2 via a measure-preserving swap fixing F_a and sending C to its complement).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:823",
+      "label": "B.1.21"
+    },
+    {
+      "id": "lucidity:b1.credal-width.interval",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.credal_interval",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.22 (i) (Los-Marczewski for one event), for an arbitrary sub-sigma-algebra H and a probability P known on H: the values Q(T) over all probabilities Q on sigma(H u {T}) agreeing with P on H fill exactly [P_*(T), P^*(T)] (inner and outer probability, defined as sup/inf over H-events inside/containing T), both ends attained. The extension is built from the outer measure (B -> P^*(B inter T) + P(B \\ T*), T* a measurable cover) via Caratheodory; T need not be in any ambient sigma-algebra.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:851",
+      "label": "B.1.22"
+    },
+    {
+      "id": "lucidity:b1.credal-width.midpoint",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.credal_worstCase",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.22 (ii): every point estimate t has worst-case error sup_Q |t - Q(T)| >= w(T)/2 over the credal set, attained at an end (some Q is at distance >= w/2), with equality sup = w/2 at the midpoint.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:851",
+      "label": "B.1.22"
+    },
+    {
+      "id": "lucidity:b1.credal-width.gap",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.credal_width_ge_gap",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.22 (iii): with P on the ambient F, H <= F and T in F, w(T) = P^*(T) - P_*(T) >= 2 d_H(T) (P^* and P_* computed from P restricted to H).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:851",
+      "label": "B.1.22"
+    },
+    {
+      "id": "lucidity:b1.credal-width.converse-fails",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.credal_width_converse_fails",
+      "kind": "counterexample",
+      "status": "proved",
+      "informal": "B.1.22 (iii), the converse fails: H trivial, P = delta_true on Bool, T = {true} (P(T) = 1, T != Omega): w(T) = 1 while d_H(T) = 0.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:851",
+      "label": "B.1.22"
+    },
+    {
+      "id": "lucidity:b1.shared-floor.floor",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.sharedFloor_floor_common",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.23 (i)-(ii): Y in L^2, agents i with b_i = E[Y | F_i], J = sup_i F_i, yhat = E[Y | J], r = Y - yhat, R_J = E[r^2]. (i) every J-measurable square-integrable Z has E[(Z - Y)^2] = E[(Z - yhat)^2] + R_J >= R_J; (ii) r is orthogonal to every J-measurable L^2 function and E[e_i e_j] = E[u_i u_j] + R_J for e_i = b_i - Y, u_i = b_i - yhat. Any index type for the agents.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:884",
+      "label": "B.1.23"
+    },
+    {
+      "id": "lucidity:b1.shared-floor.upstream",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.sharedFloor_upstream",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.23 (iii): if F_i <= H for every i, every J-measurable square-integrable aggregate Z has E[(Z - Y)^2] >= R_H = E[(Y - E[Y | H])^2], whatever the number of agents; and R_H > 0 iff Y agrees almost surely with no H-measurable function.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:884",
+      "label": "B.1.23"
+    },
+    {
+      "id": "lucidity:b1.shared-floor.no-bias",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.sharedFloor_noBias",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.23 (iv): if S <= F_i then E[b_i - Y | S] = 0 almost surely (tower property); Y integrable suffices.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:884",
+      "label": "B.1.23"
+    },
+    {
+      "id": "lucidity:b1.shared-floor.gain",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.sharedFloor_gain",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.23 (v): E[(b_1 - Y)^2] - R_J = E[(b_1 - yhat)^2]; it is zero iff b_1 = yhat almost surely; and it is zero when every F_i is contained in F_1 modulo P (in particular when all F_i agree modulo P), via the sigma-algebra of events agreeing a.s. with an F_1 event and uniqueness of conditional expectation.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:884",
+      "label": "B.1.23"
+    },
+    {
+      "id": "lucidity:b1.l2-share.basic",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.l2Share_basic",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.24 (i)-(ii): for X in L^2 with Var X > 0, s_a(X) = Var(E[X | F_a]) / Var X lies in [0,1]; s_a(X) = 1 iff X agrees almost surely with an F_a-measurable function; F_a <= F_b implies s_a(X) <= s_b(X). Via Var X = Var(E[X | F_a]) + E[(X - E[X | F_a])^2] (variance_decomp).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:914",
+      "label": "B.1.24"
+    },
+    {
+      "id": "lucidity:b1.l2-share.exists",
+      "lean_theorem": "LucidoMath.Foundations.AccessibleAlgebra.l2Share_exists_zero",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.24 (iii), existence part: if some event C has d_a(C) > 0 (Assumption B.1.17), then X = 1_C - P(C | F_a) is in L^2 with Var X > 0 and s_a(X) = 0 (so some X has s_a(X) < 1). The converse direction (some X with s < 1 implies the assumption) is not formalized.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:914",
+      "label": "B.1.24"
+    },
+    {
+      "id": "lucidity:b8.budget.crowding-out",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.budget_crowdingOut",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.8.8 (i), under Assumption B.8.7 (finite rival budget: tau > 0, floors m_i >= 0, sum m_i <= tau, X = {x_i >= m_i, sum x_i <= tau}, finitely many uses): if J does not depend on the components in U (on X) and is strictly increasing on X in x_r for some r not in U, every maximizer of J over X has x_k = m_k for every k in U; if J is continuous on X, a maximizer exists (X is non-empty and compact). Book hypotheses exactly.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:1677",
+      "label": "B.8.8"
+    },
+    {
+      "id": "lucidity:b8.budget.dilution",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.budget_dilution",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.8.8 (ii): n items with floors 0, a random subset V (each {i in V} an event), an F_a-measurable allocation x lying in X almost surely; if P(i in V | F_a) = kappa a.s. for every i and one constant kappa, then E[sum_{i in V} x_i] = kappa E[sum_i x_i] <= kappa tau. Note: Lean assumes n >= 1 ([Nonempty ι]); for n = 0 the hypothesis on kappa is vacuous and the inequality 0 <= kappa tau fails for kappa < 0 (a degenerate case the book's items rule out implicitly). The equality needs no such assumption.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:1677",
+      "label": "B.8.8"
+    },
+    {
+      "id": "lucidity:b8.budget.uniform",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.budget_dilution_uniform",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.8.8 (ii), uniform case: if V is a uniformly random n_V-subset of the n items (P(V = s) = 1/C(n, n_V) when |s| = n_V, else 0) and independent of F_a (Indep (comap V ⊤) F_a P), then P(i in V | F_a) = n_V / n almost surely for every i (so kappa = n_V/n in the dilution identity). Via condExp_indep_eq and #{s : i in s, |s| = k+1} = C(n-1, k).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:1677",
+      "label": "B.8.8"
+    },
+    {
+      "id": "lucidity:b8.crowding-cost",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.crowding_cost",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.8.9: under B.8.7, with lambda, xi: [m_u, tau] -> [0,1] non-decreasing and M = lambda * xi, if J ignores x_u and is strictly increasing in some x_r, r != u, every maximizer has x_u = m_u, and for every y in [m_u, tau]: M(y) - M(m_u) >= xi(m_u) (lambda(y) - lambda(m_u)) >= 0, with equality on the left when xi is constant on [m_u, tau]. Book hypotheses exactly.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:1695",
+      "label": "B.8.9"
+    },
+    {
+      "id": "lucidity:b11.avertable-loss.nonneg",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.DecisionStructure.avertable_nonneg",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.11.8: in a decision structure (finite parties, non-empty option sets S_i, expected loss l >= 0 on profiles), the avertable loss Delta_i(s) = l(s) - inf_{t in S_i} l(t, s_{-i}) is non-negative because s_i is among the options. (answerable_iff, unregistered helper: Delta_i(s) > 0 iff some option of i gives a strictly smaller loss.)",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:2111",
+      "label": "B.11.8"
+    },
+    {
+      "id": "lucidity:b11.placement.mechanism",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.DecisionStructure.placement_mechanism",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.11.9 (i): a mechanism (option set a single point, Subsingleton S_i) has avertable loss zero.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:2121",
+      "label": "B.11.9"
+    },
+    {
+      "id": "lucidity:b11.placement.zero-option",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.DecisionStructure.placement_zeroOption",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.11.9 (ii): a party with a zero option at s (l(t, s_{-i}) = 0) has Delta_i(s) = l(s); hence if l(s) > 0 and some party has a zero option, some party is answerable for the whole loss.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:2121",
+      "label": "B.11.9"
+    },
+    {
+      "id": "lucidity:b11.placement.hand-over",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.DecisionStructure.placement_handOver",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.11.9 (iii): (a) an arrangement leaving the option sets and l unchanged (naming a responsible party, compensation, insurance) changes no Delta_i (Delta is a function of option sets and l alone; recorded as a congruence, definitional by construction); (b) hand-over: i hands to j != i the decision whether to act, i has an option 'keep and not act' that prevents action whatever j does, j can decline when i has handed over, no action means no loss; then Delta_i(s) = Delta_j(s) = l(s).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:2121",
+      "label": "B.11.9"
+    },
+    {
+      "id": "lucidity:b11.rule-answerability.residue",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.rule_residue",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.11.10 (i): for a rule B in F_D (sub-sigma-algebra), target C, M = B symdiff C, and an integrable loss L >= L_0 1_M (L_0 > 0): P(M) >= d_{F_D}(C) and E[L] >= L_0 d_{F_D}(C); if F_b is contained in F_D modulo P, every reviewed decision B' in F_D v F_b obeys the same two bounds (via complementary_nested, B.1.21 (i)).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:2134",
+      "label": "B.11.10"
+    },
+    {
+      "id": "lucidity:b11.rule-answerability.adopter",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.rule_adopter",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.11.10 (ii): if adopter a has a zero option (not deploying), Delta_a(s) = l(s) at every profile, whatever the reviewer chooses; a party with an option that strictly lowers l is answerable; and if at every deploying profile l is the expected loss of a decision in F_D v F_b costing at least L_0 per error, F_b is contained in F_D modulo P and d_{F_D}(C) > 0, the adopter is answerable for at least L_0 d_{F_D}(C) at every deploying profile. One reviewer, as in the book.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:2134",
+      "label": "B.11.10"
+    },
+    {
+      "id": "lucidity:b1.mystery-cardinality",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.mystery_cardinality",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.5: suppose (i) F is generated by countably many sets (describable by finite means; countable generation is all the proof uses) and (ii) |Omega| >= c. Then |F| <= c < 2^c <= |P(Omega)|, hence |P(Omega) \\ F| = |P(Omega)|: Mystery strictly exceeds Pattern in cardinality, and the same holds for every subregion V of Omega with |V| >= c (the non-measurable subsets of V have the cardinality of P(V)).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:649",
+      "label": "B.1.5"
+    },
+    {
+      "id": "lucidity:b1.l2-share.equivalence",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.l2Share_iii",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.24 (iii): the following are equivalent: Assumption B.1.17 holds for a (some event C has d_a(C) > 0); some X in L^2 with Var X > 0 has s_a(X) < 1; some X in L^2 with Var X > 0 has s_a(X) = 0. The converse direction uses that if every event has gap 0 then X = E[X | F_a] almost surely.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:933",
+      "label": "B.1.24"
+    },
+    {
+      "id": "lucidity:b1.l2-share.given",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.l2Share_lt_one_iff",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.24 (iv), first half: for a given X in L^2 with Var X > 0, s_a(X) < 1 is equivalent to X not agreeing almost surely with any F_a-measurable function (X not determined by the accessible structure of a).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:933",
+      "label": "B.1.24"
+    },
+    {
+      "id": "lucidity:b1.l2-share.witness",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.l2Share_iv_witness",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.1.24 (iv), second half: Assumption B.1.17 yields only that some X has share below 1, nothing about every X: on two fair coins with F_a generated by the first coin, the assumption holds (the second coin's event has gap 1/2), the first coin's indicator has Var > 0 and share 1, and some X with Var > 0 has share 0.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:933",
+      "label": "B.1.24"
+    },
+    {
+      "id": "lucidity:b4.bayes",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.bayes",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.4.1 (Bayes' theorem): P(H | E) = P(E | H) P(H) / P(E) for events H, E of a probability measure (stated in [0, infinity], where it holds without the side condition; the book's P(E) > 0 is the case of an ordinary quotient).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:1192",
+      "label": "B.4.1"
+    },
+    {
+      "id": "lucidity:b4.selection-convergence",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.selection_convergence",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.4.3 (b), mass form: on a compact metric trait space, with s >= 0 continuous and attaining its maximum only at x*, P_0 giving positive mass to every neighbourhood (ball) of x*, and Z_1 = int s dP_0 > 0, for every r > 0 the mass P_n = P_0 s^n / Z_n places farther than r from x* tends to 0.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:1234",
+      "label": "B.4.3"
+    },
+    {
+      "id": "lucidity:b4.selection-weak",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.selection_weak",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.4.3 (b), weak convergence: under the same hypotheses, int f dP_n = int f s^n dP_0 / Z_n tends to f(x*) for every continuous f, i.e. P_n converges weakly to the point mass at x*.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:1234",
+      "label": "B.4.3"
+    },
+    {
+      "id": "lucidity:b4.selection-finite",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.selection_convergence_finite",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.4.3 (a): on a finite trait space (any metric), with s >= 0, P_0(x*) > 0, s(x) < s(x*) for x != x* and Z_1 > 0, the mass of P_n farther than any r > 0 from x* tends to 0 and int f dP_n -> f(x*) for every f.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:1234",
+      "label": "B.4.3"
+    },
+    {
+      "id": "lucidity:b8.divergent-total",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.relative_weight_tendsto_zero_of_divergent",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.8.6 (general form): for v > 0 locally integrable with int_0^infinity v = infinity, V(T) = int_0^T v -> infinity and r(t, T) = v(t)/V(T) -> 0 as T -> infinity, for every fixed t. (The example v >= c > 0 eventually is lucidity:b8.divergent.)",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:1655",
+      "label": "B.8.6"
+    },
+    {
+      "id": "lucidity:b9.halting",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.halting",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.9.3 (halting problem, Turing 1936): there is no computable H deciding, for every program-input pair (P, I) (Nat.Partrec.Code x N), whether P halts on I: the predicate (eval P I).Dom is not ComputablePred.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:1822",
+      "label": "B.9.3"
+    },
+    {
+      "id": "lucidity:b11.repeated.values",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.Repeated.values",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.11.4, the values: in the infinitely repeated Prisoner's Dilemma with discount factor rho in [0,1), mutual grim trigger from the empty history is worth V_C = R/(1-rho) to player 1, and always defecting against grim trigger (a one-shot defection followed by permanent mutual defection) is worth V_D = T + rho P/(1-rho).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:2055",
+      "label": "B.11.4"
+    },
+    {
+      "id": "lucidity:b11.repeated.threshold",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.Repeated.repeated_threshold",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.11.4, the threshold: for T > R > P and rho < 1, V_C > V_D iff R > (1-rho)T + rho P iff rho(T-P) > T-R iff rho > (T-R)/(T-P), and the threshold (T-R)/(T-P) lies in (0,1).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:2055",
+      "label": "B.11.4"
+    },
+    {
+      "id": "lucidity:b11.repeated.grim-spe",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.Repeated.grim_spe",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.11.4, subgame perfection: for T > R > P > S, rho in (0,1) and rho > (T-R)/(T-P), mutual grim trigger is a subgame-perfect equilibrium: after every history, no strategy of either player (one-shot or any other deviation) earns that player more discounted payoff against grim trigger than grim trigger does.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:2055",
+      "label": "B.11.4"
+    },
+    {
+      "id": "lucidity:b11.obscuration-dominant",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.obscuration_dominant",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.11.5: in the one-shot Obscuration Game (T > R > P > S, c_L > 0, zeta > 0), O strictly dominates L for each player against either reply, and (O, O) is the unique Nash equilibrium, mixed equilibria included (probability of L equal to 0 for both).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:2067",
+      "label": "B.11.5"
+    },
+    {
+      "id": "lucidity:b11.collective-threshold",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.collective_threshold",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.11.6: g continuous and strictly increasing on [0,1] with g(0) < 0 < g(1) has exactly one zero p* in (0,1), with g < 0 below and g > 0 above it. If the proportion moves toward the better-paying strategy, modelled as pdot = p(1-p) k(p) with k continuous on [0,1] and of the sign of g on (0,1) (k = g is the replicator dynamics), then a trajectory with p(0) in (0,1) tends to 0 if p(0) < p* and to 1 if p(0) > p*.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:2083",
+      "label": "B.11.6"
+    },
+    {
+      "id": "lucidity:b11.collective-threshold.replicator",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.collective_threshold_replicator",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.11.6, replicator instance: under the same hypotheses on g, there is p* in (0,1) with g(p*) = 0 such that every solution of pdot = p(1-p) g(p) with p(0) in (0,1) tends to 0 if p(0) < p* and to 1 if p(0) > p*.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:2083",
+      "label": "B.11.6"
+    },
+    {
+      "id": "lucidity:b12.gradient",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.gradient_theorem",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.12.6 (Gradient Theorem): for M(lambda, xi) = lambda xi, dM/dlambda = xi and dM/dxi = lambda; the derivative of M at (lambda, xi) is xi dlambda + lambda dxi, i.e. grad M = (xi, lambda).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:2382",
+      "label": "B.12.6"
+    },
+    {
+      "id": "lucidity:b16.emergence-inequality",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.emergence_inequality",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.16.2 (emergence inequality): under Psi = clip_[0,1](Mbar + eta S_W), if eta S_W != 0 and Psi is not clipped (0 <= Mbar + eta S_W <= 1), then Psi != Mbar = (1/n) sum_i M_i.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:4313",
+      "label": "B.16.2"
+    },
+    {
+      "id": "lucidity:b16.subadditivity",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.psi_subadditive",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.16.4 (sub-additivity condition): S_W < 0, eta > 0 and Mbar + eta S_W > 0 give Psi < Mbar (the sign condition w_ij < 0 is not needed beyond S_W < 0).",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:4344",
+      "label": "B.16.4"
+    },
+    {
+      "id": "lucidity:b17.silence-criterion",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.silence_criterion",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.17.4: with D(t) = lambda(t) E(t), lambda, E > 0 differentiable, dD/dt = D (lambdadot/lambda + Edot/E); and if Edot/E < -lambdadot/lambda for all t > t*, then dD/dt < 0 for t > t* and D is strictly decreasing on (t*, infinity). (The gradient-flow premise lambdadot = xi is not needed.)",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:4491",
+      "label": "B.17.4"
+    },
+    {
+      "id": "lucidity:b17.dark-forest",
+      "lean_theorem": "LucidoMath.Lucidity.AppendixB.dark_forest",
+      "kind": "theorem",
+      "status": "proved",
+      "informal": "B.17.5 (T7): in the broadcast-and-armament game where each civilization i chooses (broadcast, armed), if (hypothesis 4) for every profile of the others and either arming choice silence gives i strictly more than broadcasting, and (hypothesis 5) for every profile of the others and either broadcast choice arming gives i strictly more than not arming, then a profile is a pure-strategy Nash equilibrium iff every civilization plays (silent, armed). Hypotheses 1-3 are setting only and are not used, as the book's demonstration says.",
+      "source": "latex/luciditao/en/appendices/appendix_b.tex:4541",
+      "label": "B.17.5"
+    }
+  ]
+}

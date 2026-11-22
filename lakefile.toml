@@ -1,0 +1,13 @@
+# Lean 4 proofs for the mathematical appendix of Lucidosophy.
+# Build:  lake exe cache get && lake build
+name = "lucidomath"
+defaultTargets = ["LucidoMath"]
+
+# Mathlib is pinned to the release matching lean-toolchain. Bump both together.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.30.0"
+
+[[lean_lib]]
+name = "LucidoMath"
