@@ -20,7 +20,7 @@ appendix, checked against [Mathlib](https://github.com/leanprover-community/math
 | `sorry` | 0 |
 | Axioms beyond Lean's standard three | 0 |
 | Toolchain | Lean 4 v4.30.0, Mathlib v4.30.0 |
-| Book version checked against | 29.11.4 |
+| Book version checked against | 29.11.7 |
 
 [`CLAIMS.md`](CLAIMS.md) lists every claim: the number it carries in the book,
 what the Lean theorem states in words, and a link to the theorem. In the book,
